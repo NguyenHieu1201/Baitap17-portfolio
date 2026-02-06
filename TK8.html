@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi Hex sang RGB</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input {
+            padding: 8px;
+            width: 150px;
+        }
+        button {
+            padding: 8px 12px;
+            margin-left: 5px;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .box {
+            margin-top: 15px;
+            width: 100px;
+            height: 100px;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Bài TK8: Chuyển đổi Hex sang RGB</h2>
+
+    <input type="text" id="hexInput" placeholder="#FF0000">
+    <button onclick="convertHex()">Chuyển đổi</button>
+
+    <div id="result"></div>
+    <div class="box" id="colorBox"></div>
+
+    <script>
+        function hexToRgb(hex) {
+            // Xử lý hex rút gọn (#f00)
+            const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+            hex = hex.replace(shorthandRegex, function (m, r, g, b) {
+                return r + r + g + g + b + b;
+            });
+
+            // Xử lý hex đầy đủ
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result
+                ? `rgb(${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)})`
+                : null;
+        }
+
+        function convertHex() {
+            const hex = document.getElementById("hexInput").value;
+            const rgb = hexToRgb(hex);
+
+            if (rgb) {
+                document.getElementById("result").innerText = "Giá trị RGB: " + rgb;
+                document.getElementById("colorBox").style.backgroundColor = rgb;
+            } else {
+                document.getElementById("result").innerText = "Mã Hex không hợp lệ!";
+                document.getElementById("colorBox").style.backgroundColor = "transparent";
+            }
+        }
+    </script>
+
+</body>
+</html>
